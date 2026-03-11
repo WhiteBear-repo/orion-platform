@@ -29,6 +29,8 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 // defineConfig: 新的配置定义函数，提供更好的类型提示
 // globalIgnores: 专门处理全局忽略的新API
 
+import prettierConfig from 'eslint-config-prettier';
+
 // 配置主体：使用defineConfig定义
 export default defineConfig([
   // defineConfig: 新版ESLint的配置包装函数，提供类型检查
