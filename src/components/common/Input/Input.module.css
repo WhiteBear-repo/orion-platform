@@ -1,0 +1,14 @@
+/* 基础输入框布局 */
+.input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+/* 输入校验不通过，边框标红 */
+.inputError {
+  border-color: #ff4d4f;
+}

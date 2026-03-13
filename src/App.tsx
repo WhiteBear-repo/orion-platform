@@ -1,12 +1,14 @@
 // src/App.tsx
 import { useState } from 'react';
 import { Button } from './components/common/Button';
+import { Input } from './components/common/Input';
 import './App.css';
 
 function App() {
   // 使用React的状态钩子
   const [count, setCount] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [inputValue, setInputValue] = useState('');
 
   // 处理按钮点击
   const handleClick = () => {
@@ -22,6 +24,10 @@ function App() {
       setLoading(false);
       setCount((prev) => prev + 1);
     }, 2000);
+  };
+
+  const handleInput = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setInputValue(event.target.value);
   };
 
   return (
@@ -87,6 +93,16 @@ function App() {
             {loading ? '处理中...' : '提交表单'}
           </Button>
         </section>
+      </div>
+
+      <div>
+        <h2>7. 输入框示例</h2>
+        <p>当前输入值: {inputValue}</p>
+        <Input placeholder="请输入内容" value={inputValue} onChange={handleInput} />
+      </div>
+      <div>
+        <h2>8. 密码输入框实例</h2>
+        <Input type="password" placeholder="请输入密码" value={inputValue} onChange={handleInput} />
       </div>
     </div>
   );
